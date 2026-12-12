@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integral Transforms | Chapter 1 — Why Transforms?</title>
+<meta name="description" content="Academic learning portfolio for Integral Transforms, Chapter 1: Why Transforms?">
+<style>
+:root{--ink:#14263d;--muted:#657386;--paper:#f3f5f8;--card:#fff;--blue:#245b86;--cyan:#168078;--orange:#b7791f;--pink:#946779;--line:#dce2e9;--shadow:0 14px 38px rgba(29,48,88,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+button,input{font:inherit}.hero{position:relative;overflow:hidden;padding:54px max(22px,calc((100% - 1120px)/2)) 48px;background:linear-gradient(120deg,#14263d,#1e3d59 70%,#28536b);color:#fff}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff24;border-radius:50%;width:330px;height:330px;right:-80px;top:-190px}.hero:after{width:220px;height:220px;right:140px;top:-130px}
+.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#c6d5e4;font-weight:800}.hero h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.03;letter-spacing:-.035em;margin:14px 0}.hero p{max-width:660px;color:#e4ebf2;font-size:1.08rem;margin:16px 0 24px}.hero-meta{display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid #ffffff42;background:#ffffff12;padding:7px 12px;border-radius:99px;font-size:.82rem}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}.progress-shell{position:sticky;top:0;z-index:20;background:#fffffffa;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.progress-inner{max-width:1120px;margin:auto;padding:10px 22px;display:flex;align-items:center;gap:14px}.progress-track{height:7px;background:#e4e9ef;border-radius:20px;flex:1;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px;transition:width .25s}.progress-label{font-size:.78rem;color:var(--muted);white-space:nowrap;font-weight:700}
+nav{display:flex;gap:8px;overflow:auto;padding:20px 0 8px;scrollbar-width:thin}nav a{white-space:nowrap;text-decoration:none;color:#526174;background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:8px;font-size:.84rem;font-weight:700}nav a:hover{border-color:var(--blue);color:var(--blue)}
+section{padding:34px 0;scroll-margin-top:76px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}.eyebrow{color:var(--blue);font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;font-weight:900}.section-head h2{margin:4px 0 0;font-size:clamp(1.6rem,3vw,2.25rem);letter-spacing:-.035em}.section-head p{margin:0;color:var(--muted);max-width:520px;font-size:.94rem}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:var(--shadow);min-width:0}.span6{grid-column:span 6}.span12{grid-column:span 12}.span4{grid-column:span 4}.card h3{margin:0 0 8px;font-size:1.12rem}.card p{margin:7px 0;color:#53617a}.muted{color:var(--muted)}.tag{display:inline-flex;background:#eaf0f5;color:#245b86;border-radius:99px;padding:4px 9px;font-size:.73rem;font-weight:800;margin-bottom:10px}
+.callout{border-left:4px solid var(--cyan);background:#edf5f4;padding:13px 16px;border-radius:0 12px 12px 0;color:#315c59;margin:14px 0}.formula{font-family:Georgia,serif;font-size:1.35rem;background:#eef2f6;border:1px dashed #c8d3df;border-radius:8px;padding:13px;text-align:center;margin:12px 0;color:#234765}
+svg{width:100%;height:auto;display:block}.chartbox{background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:12px}.chart-title{font-size:.82rem;font-weight:800;color:#53617a;margin:0 0 4px}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}.controls label{font-size:.88rem;color:#536276;font-weight:700}.controls input{accent-color:var(--blue)}.value{color:var(--blue);font-weight:900;min-width:42px;display:inline-block}
+button.action{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:10px 15px;font-weight:800;cursor:pointer;box-shadow:0 7px 16px #245b8633}button.action:hover{transform:translateY(-1px);filter:brightness(1.05)}button.secondary{background:#eaf0f5;color:#245b86;box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat{background:#f5f7fa;border:1px solid var(--line);border-radius:9px;padding:13px}.stat b{font-size:1.25rem;color:var(--blue);display:block}.stat small{color:var(--muted)}
+.list{padding-left:20px;color:#53617a}.list li{margin:7px 0}.question{border:1px solid var(--line);border-radius:11px;margin:12px 0;background:#fff;overflow:hidden}.qhead{padding:15px 17px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:800}.qnum{background:#eaf0f5;color:#245b86;border-radius:9px;padding:2px 9px;font-size:.8rem}.qbody{padding:0 18px 18px 54px;color:#53617a}.qbody p{margin:7px 0}.question:not(.open) .qbody{display:none}.qhead:after{content:"＋";margin-left:auto;color:var(--blue)}.question.open .qhead:after{content:"−"}
+.quiz-opt{display:block;width:100%;text-align:left;background:#f3f5f8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer;color:var(--ink)}.quiz-opt:hover{border-color:var(--blue)}.quiz-opt.correct{background:#edf5f1;border-color:#4b806c}.quiz-opt.wrong{background:#f7f0f2;border-color:#946779}.feedback{font-weight:800;margin-top:8px;min-height:24px}.footer{text-align:center;color:#8290a8;padding:35px 15px 50px;font-size:.82rem}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.span6,.span4{grid-column:span 12}.section-head{display:block}.section-head p{margin-top:8px}.two{grid-template-columns:1fr}.hero{padding-top:42px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">Integral Transforms · Semester III · 2026–27</div>
+  <h1>Why<br>Transforms?</h1>
+  <p>A visual journey from a signal's time-domain story to its frequency-domain ingredients — and why this change of viewpoint is powerful in engineering.</p>
+  <div class="hero-meta"><span class="pill">Chapter 01</span><span class="pill">Interactive learning portfolio</span><span class="pill">EC · EE · VLSI</span></div>
+</header>
+<div class="progress-shell"><div class="progress-inner"><span class="progress-label">YOUR JOURNEY</span><div class="progress-track"><div class="progress-fill" id="progress"></div></div><span class="progress-label" id="progressText">0% explored</span></div></div>
+<main class="wrap">
+<nav aria-label="Chapter navigation">
+<a href="#bigidea">Big idea</a><a href="#domains">Two domains</a><a href="#signals">Signal types</a><a href="#sinusoids">Sinusoids</a><a href="#building">Build a waveform</a><a href="#golden">3 golden rules</a><a href="#applications">Engineering</a><a href="#review">Chapter review</a><a href="#quiz">Quick quiz</a>
+</nav>
+
+<section id="bigidea" class="reveal">
+<div class="section-head"><div><div class="eyebrow">01 · The big idea</div><h2>Why do we need transforms?</h2></div><p>One signal can be described in more than one useful way. A transform gives us another lens.</p></div>
+<div class="grid">
+<div class="card span6"><span class="tag">Time-domain view</span><h3>What happens, and when?</h3><p>We observe how signal amplitude changes as time passes. This view makes pulses, edges, peaks and transient behaviour visible.</p><div class="chartbox"><svg viewBox="0 0 500 190" role="img" aria-label="Example waveform in time"><path d="M42 15V158H475" fill="none" stroke="#8492aa" stroke-width="2"/><path d="M42 88H475" stroke="#dce2ed"/><path id="timeWave" d="" fill="none" stroke="#245b86" stroke-width="4" stroke-linecap="round"/></svg><div class="chart-title">Signal amplitude against time, x(t)</div></div></div>
+<div class="card span6"><span class="tag">Frequency-domain view</span><h3>What is the signal made of?</h3><p>We inspect the frequencies that contribute to the signal. This reveals spectral content and dominant frequency components.</p><div class="chartbox"><svg viewBox="0 0 500 190" role="img" aria-label="Frequency spectrum"><path d="M42 15V158H475" fill="none" stroke="#8492aa" stroke-width="2"/><path d="M42 88H475" stroke="#dce2ed"/><g id="spectrumBars" stroke="#168078" stroke-width="10" stroke-linecap="round"></g><text x="260" y="183" text-anchor="middle" fill="#657386" font-size="12">Frequency (f)</text></svg><div class="chart-title">Frequency components, X(f)</div></div></div>
+<div class="card span12"><div class="two"><div><h3>Transforms are useful because they…</h3><ul class="list"><li>provide a second representation that complements the time domain;</li><li>reveal frequency components hidden inside complex signals;</li><li>convert complicated differential equations into simpler algebraic equations;</li><li>help engineers analyse, predict and design system behaviour.</li></ul></div><div><h3>Engineering example: an RC circuit</h3><p>When a step input is applied to an RC circuit, transform methods simplify the analysis of the capacitor voltage response.</p><div class="formula">RC&nbsp; dv<sub>c</sub>/dt + v<sub>c</sub>(t) = v<sub>in</sub>(t)</div><div class="callout">The key idea: change the mathematical viewpoint to make the problem easier to understand and solve.</div></div></div></div>
+</div>
+</section>
+
+<section id="domains" class="reveal">
+<div class="section-head"><div><div class="eyebrow">02 · Two descriptions</div><h2>Time domain vs frequency domain</h2></div><p>Explore the same signal from two complementary viewpoints.</p></div>
+<div class="card">
+<div class="controls"><label for="mix">Signal complexity <span class="value" id="mixVal">3</span></label><input id="mix" type="range" min="1" max="6" value="3"><button class="action secondary" id="animateSignal">Animate signal</button></div>
+<div class="two"><div class="chartbox"><div class="chart-title">TIME DOMAIN · x(t)</div><svg viewBox="0 0 500 220"><path d="M35 15V185H480" stroke="#8794aa" stroke-width="2" fill="none"/><path d="M35 100H480" stroke="#e1e6ec"/><path id="domainWave" fill="none" stroke="#245b86" stroke-width="3.5"/></svg><p class="muted">Shows waveform variation, pulses, edges and transients.</p></div><div class="chartbox"><div class="chart-title">FREQUENCY DOMAIN · X(f)</div><svg viewBox="0 0 500 220"><path d="M35 15V185H480" stroke="#8794aa" stroke-width="2" fill="none"/><g id="domainBars" stroke="#168078" stroke-width="12" stroke-linecap="round"></g><text x="260" y="211" text-anchor="middle" font-size="12" fill="#657386">Frequency →</text></svg><p class="muted">Reveals the spectral content and dominant frequencies.</p></div></div>
+<div class="callout"><b>Remember:</b> Time domain asks “When does it happen?” Frequency domain asks “What is the signal made of?”</div>
+</div>
+</section>
+
+<section id="signals" class="reveal">
+<div class="section-head"><div><div class="eyebrow">03 · Signal families</div><h2>Four useful signal categories</h2></div><p>Choose a card to highlight its defining feature.</p></div>
+<div class="grid">
+<div class="card span6"><span class="tag">Continuous-time</span><h3>x(t)</h3><p>Defined at every instant of time.</p><p><b>Example:</b> an analogue ECG signal.</p><svg viewBox="0 0 420 125"><path d="M15 62H405" stroke="#d9e0e8"/><path d="M15 62 C45 62 45 18 80 18 S115 106 150 106 S185 18 220 18 S255 106 290 106 S325 62 405 62" fill="none" stroke="#245b86" stroke-width="3"/></svg></div>
+<div class="card span6"><span class="tag">Discrete-time</span><h3>x[n]</h3><p>Defined only at discrete time instants (samples).</p><p><b>Example:</b> a sampled ECG signal.</p><svg viewBox="0 0 420 125"><path d="M15 62H405" stroke="#d9e0e8"/><g stroke="#168078" stroke-width="2.5" fill="#168078"><path d="M35 62V25M85 62V42M135 62V90M185 62V105M235 62V42M285 62V18M335 62V42M385 62V70"/><g><circle cx="35" cy="25" r="4"/><circle cx="85" cy="42" r="4"/><circle cx="135" cy="90" r="4"/><circle cx="185" cy="105" r="4"/><circle cx="235" cy="42" r="4"/><circle cx="285" cy="18" r="4"/><circle cx="335" cy="42" r="4"/><circle cx="385" cy="70" r="4"/></g></g></svg></div>
+<div class="card span6"><span class="tag">Periodic</span><h3>Repeats after a fixed interval T</h3><p>Satisfies <b>x(t + T) = x(t)</b>.</p><p><b>Example:</b> a sinusoidal voltage.</p><svg viewBox="0 0 420 125"><path d="M15 62H405" stroke="#d9e0e8"/><path d="M15 62 C35 0 55 0 75 62 S115 124 135 62 S175 0 195 62 S235 124 255 62 S295 0 315 62 S355 124 375 62" fill="none" stroke="#168078" stroke-width="3"/></svg></div>
+<div class="card span6"><span class="tag">Aperiodic</span><h3>Does not repeat at a fixed finite interval</h3><p><b>Example:</b> a single pulse.</p><svg viewBox="0 0 420 125"><path d="M15 95H405" stroke="#d9e0e8"/><path d="M15 95H150V25H245V95H405" fill="none" stroke="#946779" stroke-width="3"/></svg></div>
+</div>
+</section>
+
+<section id="sinusoids" class="reveal">
+<div class="section-head"><div><div class="eyebrow">04 · The building block</div><h2>Understanding a sinusoid</h2></div><p>Sinusoids are convenient because their parameters are clear and mathematically manageable.</p></div>
+<div class="grid">
+<div class="card span6"><h3>General form</h3><div class="formula">x(t) = A cos(ωt + φ)</div><div class="formula">ω = 2πf &nbsp;&nbsp; T = 1/f = 2π/ω</div><ul class="list"><li><b>Amplitude A:</b> peak magnitude from the reference level.</li><li><b>Frequency f:</b> complete cycles per second, measured in hertz (Hz).</li><li><b>Period T:</b> time for one complete cycle.</li><li><b>Phase φ:</b> angular displacement relative to a reference.</li></ul></div>
+<div class="card span6"><h3>Play with the parameters</h3><div class="controls"><label>Amplitude A <span class="value" id="ampVal">1.0</span></label><input id="amp" type="range" min=".3" max="2" step=".1" value="1"></div><div class="controls"><label>Frequency f <span class="value" id="freqVal">1.0</span> Hz</label><input id="freq" type="range" min=".5" max="3" step=".1" value="1"></div><div class="controls"><label>Phase φ <span class="value" id="phaseVal">0°</span></label><input id="phase" type="range" min="-180" max="180" step="15" value="0"></div><div class="chartbox"><svg viewBox="0 0 500 210"><path d="M30 15V185H480" stroke="#8794aa" stroke-width="2" fill="none"/><path d="M30 100H480" stroke="#e1e6ec"/><path id="sinePlot" fill="none" stroke="#946779" stroke-width="3.5"/></svg></div><div class="two"><div class="stat"><b id="periodVal">1.00 s</b><small>Period T = 1/f</small></div><div class="stat"><b id="omegaVal">6.28 rad/s</b><small>Angular frequency ω = 2πf</small></div></div></div>
+</div>
+</section>
+
+<section id="building" class="reveal">
+<div class="section-head"><div><div class="eyebrow">05 · Fourier intuition</div><h2>Build a complex waveform</h2></div><p>A complex periodic waveform can be viewed as a sum of simpler sinusoidal components.</p></div>
+<div class="card">
+<p>Move the slider to add more odd harmonics to a square-wave approximation. Watch the sum become more square-like.</p>
+<div class="controls"><label>Number of harmonics <span class="value" id="harmVal">1</span></label><input id="harm" type="range" min="1" max="15" step="2" value="1"></div>
+<div class="chartbox"><svg viewBox="0 0 700 250"><path d="M35 15V215H675" stroke="#8794aa" stroke-width="2" fill="none"/><path d="M35 115H675" stroke="#e1e6ec"/><path id="squareApprox" fill="none" stroke="#245b86" stroke-width="3.5"/></svg><div class="chart-title">Sum of odd sinusoidal harmonics</div></div>
+<div class="callout">Fourier analysis represents a complex periodic waveform as a sum of sinusoidal components. The components include a fundamental frequency and, where present, higher harmonics. Each contributes its own amplitude and phase.</div>
+<div class="two"><div class="stat"><b>Fundamental</b><small>The lowest frequency component in this illustration.</small></div><div class="stat"><b>Higher harmonics</b><small>Odd multiples are added here to approximate a square wave.</small></div></div>
+</div>
+</section>
+
+<section id="golden" class="reveal">
+<div class="section-head"><div><div class="eyebrow">06 · Transform intuition</div><h2>Three golden rules</h2></div><p>Quick ways to predict how time behaviour relates to frequency behaviour.</p></div>
+<div class="grid">
+<div class="card span4"><span class="tag">Rule 1</span><h3>Short in time → wide in frequency</h3><p>A short-duration signal generally spreads its content over a wider frequency range.</p><svg viewBox="0 0 300 100"><path d="M10 75H290" stroke="#d9e0e8"/><path d="M10 75H140V15H160V75H290" fill="none" stroke="#946779" stroke-width="3"/><path d="M10 75 C45 75 48 40 75 40 S105 75 130 75 S160 50 185 50 S215 75 290 75" fill="none" stroke="#168078" stroke-width="2" stroke-dasharray="4 4"/></svg></div>
+<div class="card span4"><span class="tag">Rule 2</span><h3>Long and steady → narrow in frequency</h3><p>A sustained sinusoid has concentrated frequency content.</p><svg viewBox="0 0 300 100"><path d="M10 75H290" stroke="#d9e0e8"/><path d="M10 50 C25 10 40 10 55 50 S85 90 100 50 S130 10 145 50 S175 90 190 50 S220 10 235 50 S265 90 280 50" fill="none" stroke="#245b86" stroke-width="2.5"/><path d="M150 75V12" stroke="#168078" stroke-width="8" stroke-linecap="round"/></svg></div>
+<div class="card span4"><span class="tag">Rule 3</span><h3>Pure delay → same spectrum, shifted phase</h3><p>A time shift changes spectral phase but not the magnitude spectrum.</p><svg viewBox="0 0 300 100"><path d="M10 75H290" stroke="#d9e0e8"/><path d="M10 75V25M70 75V43M130 75V53M190 75V62M250 75V68" stroke="#245b86" stroke-width="7" stroke-linecap="round"/><path d="M30 75V25M90 75V43M150 75V53M210 75V62M270 75V68" stroke="#168078" stroke-width="2.5" stroke-dasharray="3 3"/></svg></div>
+</div>
+</section>
+
+<section id="applications" class="reveal">
+<div class="section-head"><div><div class="eyebrow">07 · Engineering significance</div><h2>Why engineers move between the views</h2></div><p>Using both representations supports practical analysis and design.</p></div>
+<div class="grid">
+<div class="card span6"><h3>What each view helps us see</h3><ul class="list"><li><b>Time domain:</b> when events occur and how the waveform changes.</li><li><b>Transform/frequency domain:</b> the frequency components that constitute the signal.</li><li>The transform view can expose characteristics that are difficult to observe directly in time.</li></ul></div>
+<div class="card span6"><h3>Where this intuition is useful</h3><div class="two"><div class="stat"><b>Frequency analysis</b><small>Identify signal components.</small></div><div class="stat"><b>Filter design</b><small>Understand which frequencies are affected.</small></div><div class="stat"><b>System response</b><small>Study how systems process signals.</small></div><div class="stat"><b>Noise & vibration</b><small>Inspect spectral characteristics.</small></div></div></div>
+<div class="card span12"><h3>Example: an ECG waveform</h3><p>In the time domain, an ECG can be examined to observe its peaks and when they occur. In the frequency domain, its spectral components can be studied. The two descriptions provide complementary information.</p></div>
+</div>
+</section>
+
+<section id="review" class="reveal">
+<div class="section-head"><div><div class="eyebrow">08 · Portfolio notes</div><h2>Chapter 1 — Question bank review</h2></div><p>Tap each question to reveal a concise answer based on the chapter reference.</p></div>
+<div id="questions"></div>
+</section>
+
+<section id="quiz" class="reveal">
+<div class="section-head"><div><div class="eyebrow">09 · Check your understanding</div><h2>Quick knowledge check</h2></div><p>Choose an answer. Feedback appears immediately.</p></div>
+<div class="card"><div id="quizArea"></div><button class="action" id="nextQuiz">Next question</button><div class="feedback" id="quizFeedback" aria-live="polite"></div><div class="muted" id="quizScore"></div></div>
+</section>
+</main>
+<footer class="footer">Integral Transforms · Chapter 1: Why Transforms? <br>Interactive learning portfolio · Academic Year 2026–27</footer>
+<script>
+const $=id=>document.getElementById(id);
+function pathFor(fn,w,h,left=35,right=w-20,mid=h/2,scale=h*.34,steps=420){let d="";for(let i=0;i<=steps;i++){let x=left+(right-left)*i/steps,t=i/steps*2*Math.PI*3,y=mid-fn(t)*scale;d+=(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)+" ";}return d;}
+function drawIntro(){ $('timeWave').setAttribute('d',pathFor(t=>Math.sin(t)*Math.exp(-t/13)+.23*Math.sin(3*t),500,190,42,475,88,65));let g=$('spectrumBars');g.innerHTML=[78,52,34,20,12].map((v,i)=>`<path d="M${95+i*75} 158V${158-v}" />`).join('');}
+function drawDomain(){let n=+$('mix').value;$('mixVal').textContent=n;$('domainWave').setAttribute('d',pathFor(t=>{let s=0;for(let k=1;k<=n;k++)s+=Math.sin(k*t)/k;return s*1.5},500,220,35,480,100,70));$('domainBars').innerHTML=Array.from({length:n},(_,i)=>{let x=70+i*62,y=185-(100/(i+1));return `<path d="M${x} 185V${y}"/>`}).join('');}
+$('mix').addEventListener('input',drawDomain);
+let anim=false; $('animateSignal').onclick=()=>{anim=!anim;$('animateSignal').textContent=anim?'Pause animation':'Animate signal';if(anim)animate();};
+function animate(){if(!anim)return;let phase=performance.now()/700,n=+$('mix').value;$('domainWave').setAttribute('d',pathFor(t=>{let s=0;for(let k=1;k<=n;k++)s+=Math.sin(k*t+phase*k*.18)/k;return s*1.5},500,220,35,480,100,70));requestAnimationFrame(animate);}
+function drawSine(){let A=+$('amp').value,f=+$('freq').value,p=+$('phase').value*Math.PI/180;$('ampVal').textContent=A.toFixed(1);$('freqVal').textContent=f.toFixed(1);$('phaseVal').textContent=$('phase').value+'°';$('periodVal').textContent=(1/f).toFixed(2)+' s';$('omegaVal').textContent=(2*Math.PI*f).toFixed(2)+' rad/s';let d='';for(let i=0;i<=500;i++){let x=30+i*450/500,t=i/500*2*Math.PI*3,y=100-A*Math.cos(f*t+p)*42;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';}$('sinePlot').setAttribute('d',d);}
+['amp','freq','phase'].forEach(id=>$(id).addEventListener('input',drawSine));
+function drawSquare(){let count=+$('harm').value;$('harmVal').textContent=count;let d='';for(let i=0;i<=800;i++){let x=35+i*640/800,t=i/800*4*Math.PI-Math.PI*2,y=0;for(let k=1;k<=count;k+=2)y+=Math.sin(k*t)/k;y*=4/Math.PI;let py=115-y*72;d+=(i?'L':'M')+x.toFixed(1)+' '+py.toFixed(1)+' ';}$('squareApprox').setAttribute('d',d);}
+$('harm').addEventListener('input',drawSquare);
+const qs=[
+["Explain why transform methods are useful in engineering signal analysis.","They provide a second signal representation, reveal hidden frequency components, simplify differential equations into algebraic equations, and help analyse, predict and design system behaviour. Example: analysing capacitor voltage in an RC circuit under a step input."],
+["Differentiate time-domain and frequency-domain representations.","Time domain represents amplitude as a function of time and answers “When does it happen?”. Frequency domain represents the signal through its frequency components and answers “What is the signal made of?”. Time plots show waveform changes, pulses, edges and transients; frequency plots reveal spectral content and dominant frequencies."],
+["Define continuous-time, discrete-time, periodic and aperiodic signals.","Continuous-time: defined at every instant, x(t), e.g. analogue ECG. Discrete-time: defined at discrete instants, x[n], e.g. sampled ECG. Periodic: repeats after fixed interval T, x(t+T)=x(t), e.g. sinusoidal voltage. Aperiodic: does not repeat at a fixed finite interval, e.g. a single pulse."],
+["Why are sinusoids convenient building blocks for signal analysis?","Complex signals can be represented as combinations of sine and cosine functions. Each component has identifiable amplitude, frequency and phase. Fourier analysis reveals frequency information, and adding components can reconstruct or approximate the original signal. A square wave can be approximated using sinusoidal harmonics."],
+["Explain amplitude, frequency, period and phase of a sinusoidal signal.","Amplitude A is peak magnitude; frequency f is cycles per second (Hz); period T is time for one cycle; phase φ is angular displacement relative to a reference. For x(t)=A cos(ωt+φ), ω=2πf and T=1/f=2π/ω."],
+["How can a complex waveform be viewed as a combination of simpler sinusoidal components?","Fourier analysis represents a complex periodic waveform as a sum of sinusoids. Components include a fundamental frequency and, where present, higher harmonics. Each has its own amplitude and phase. Their sum produces the original waveform or a finite-term approximation. A square wave can be synthesised using its fundamental and suitable odd harmonics."],
+["Explain the engineering significance of moving between time and frequency descriptions.","The time view shows when events occur and how the waveform changes. The transform-domain view reveals the frequency components. The transform lens helps identify characteristics difficult to observe directly in time. Both views support frequency analysis, filter design and system-response analysis."],
+["State the three golden rules of time ↔ transform thinking.","Short in time → wide in frequency. Long and steady in time → narrow/concentrated in frequency. Pure delay → same magnitude spectrum, shifted phase. These rules provide quick engineering intuition."],
+["Why do engineers prefer sinusoids in system analysis?","Sinusoids have well-defined amplitude, frequency and phase. Fourier analysis decomposes complex signals into simpler sinusoidal components. Studying individual frequencies helps engineers understand system response at different frequencies."],
+["Write two advantages of expressing signals in terms of frequency content.","It reveals frequency components hidden in a complex time waveform and identifies dominant frequencies/spectral characteristics. It also supports filter design, noise or vibration analysis, and understanding how systems process different frequency components."],
+["Why do we need both time-domain and frequency-domain descriptions?","Time domain shows how a signal varies with time and when events occur; frequency domain shows the components that make up the signal. Time is useful for pulses, transitions and transients; frequency reveals spectral characteristics. Example: ECG peaks can be observed in time and spectral components studied in frequency."],
+["Define a sinusoidal signal and give its general form and key parameters.","A sinusoidal signal varies according to a sine or cosine function and repeats periodically. General form: x(t)=A cos(ωt+φ) or A sin(ωt+φ). Key parameters: amplitude A, angular frequency ω, phase φ and period T; ω=2πf and T=1/f=2π/ω. Example: x(t)=5 cos(100πt+π/4), where A=5, ω=100π rad/s and φ=π/4."]
+];
+$('questions').innerHTML=qs.map((q,i)=>`<div class="question ${i===0?'open':''}"><div class="qhead"><span class="qnum">Q${i+1}</span><span>${q[0]}</span></div><div class="qbody"><p>${q[1]}</p></div></div>`).join('');
+document.querySelectorAll('.qhead').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
+const quiz=[
+{q:"Which view answers “What is the signal made of?”",o:["Time domain","Frequency domain","Both answer only this"],a:1,e:"Frequency domain reveals the signal's frequency components."},
+{q:"A signal defined at every instant is called…",o:["Discrete-time","Aperiodic","Continuous-time"],a:2,e:"Continuous-time signals are defined at every instant and written x(t)."},
+{q:"The time required for one complete cycle is…",o:["Amplitude","Period","Phase"],a:1,e:"Period T is one cycle duration; T = 1/f."},
+{q:"A short-duration signal generally has…",o:["A wider frequency spread","Only one frequency","No frequency content"],a:0,e:"Short in time → wide in frequency."},
+{q:"A pure time delay changes which spectral property?",o:["Magnitude only","Magnitude and amplitude","Phase, not magnitude spectrum"],a:2,e:"A time shift changes spectral phase but not the magnitude spectrum."},
+{q:"Which method represents a complex periodic waveform as sinusoidal components?",o:["Fourier analysis","Ohm's law","Kirchhoff's law"],a:0,e:"Fourier analysis decomposes a complex periodic waveform into sinusoids."}
+];let qi=0,score=0,answered=false;
+function renderQuiz(){let q=quiz[qi];$('quizArea').innerHTML=`<b>Question ${qi+1} of ${quiz.length}</b><h3>${q.q}</h3>`+q.o.map((o,i)=>`<button class="quiz-opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('');$('quizFeedback').textContent='';$('quizScore').textContent=`Score: ${score} / ${quiz.length}`;answered=false;document.querySelectorAll('.quiz-opt').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let ok=+b.dataset.i===q.a;if(ok)score++;b.classList.add(ok?'correct':'wrong');document.querySelectorAll('.quiz-opt')[q.a].classList.add('correct');$('quizFeedback').textContent=(ok?'Correct! ':'Not quite. ')+q.e;$('quizScore').textContent=`Score: ${score} / ${quiz.length}`;});}
+$('nextQuiz').onclick=()=>{if(!answered){$('quizFeedback').textContent='Choose an answer before moving on.';return;}qi=(qi+1)%quiz.length;if(qi===0)score=0;renderQuiz();};
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function progress(){let max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(100,scrollY/max*100):0;$('progress').style.width=p+'%';$('progressText').textContent=Math.round(p)+'% explored';}window.addEventListener('scroll',progress);
+drawIntro();drawDomain();drawSine();drawSquare();renderQuiz();progress();
+</script>
+</body>
+</html>
